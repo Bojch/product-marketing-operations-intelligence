@@ -1,0 +1,209 @@
+{
+  "summary": {
+    "numeric": {
+      "passed": 16,
+      "total": 16,
+      "pass_rate_pct": 100.0
+    },
+    "evidence": {
+      "passed": 3,
+      "total": 7,
+      "pass_rate_pct": 42.86
+    }
+  },
+  "checks": [
+    {
+      "category": "numeric",
+      "name": "Total launches",
+      "passed": true,
+      "expected": 25,
+      "observed": 25.0
+    },
+    {
+      "category": "numeric",
+      "name": "On-schedule launches",
+      "passed": true,
+      "expected": 23,
+      "observed": 23.0
+    },
+    {
+      "category": "numeric",
+      "name": "Launch success rate",
+      "passed": true,
+      "expected": 92.0,
+      "observed": 92.0
+    },
+    {
+      "category": "numeric",
+      "name": "Delayed launches",
+      "passed": true,
+      "expected": 2,
+      "observed": 2.0
+    },
+    {
+      "category": "numeric",
+      "name": "Eligible reps",
+      "passed": true,
+      "expected": 150,
+      "observed": 150.0
+    },
+    {
+      "category": "numeric",
+      "name": "Active reps",
+      "passed": true,
+      "expected": 117,
+      "observed": 117.0
+    },
+    {
+      "category": "numeric",
+      "name": "Adoption rate",
+      "passed": true,
+      "expected": 78.0,
+      "observed": 78.0
+    },
+    {
+      "category": "numeric",
+      "name": "Training completion",
+      "passed": true,
+      "expected": 87.33,
+      "observed": 87.33
+    },
+    {
+      "category": "numeric",
+      "name": "Content views",
+      "passed": true,
+      "expected": 1359,
+      "observed": 1359.0
+    },
+    {
+      "category": "numeric",
+      "name": "Total documents",
+      "passed": true,
+      "expected": 12,
+      "observed": 12.0
+    },
+    {
+      "category": "numeric",
+      "name": "Freshness",
+      "passed": true,
+      "expected": 75.0,
+      "observed": 75.0
+    },
+    {
+      "category": "numeric",
+      "name": "Ownership",
+      "passed": true,
+      "expected": 83.33,
+      "observed": 83.33
+    },
+    {
+      "category": "numeric",
+      "name": "Overdue documents",
+      "passed": true,
+      "expected": 3,
+      "observed": 3.0
+    },
+    {
+      "category": "numeric",
+      "name": "Unassigned documents",
+      "passed": true,
+      "expected": 2,
+      "observed": 2.0
+    },
+    {
+      "category": "numeric",
+      "name": "Both issues",
+      "passed": true,
+      "expected": 1,
+      "observed": 1.0
+    },
+    {
+      "category": "numeric",
+      "name": "Unique action count",
+      "passed": true,
+      "expected": 4,
+      "observed": 4.0
+    },
+    {
+      "category": "evidence",
+      "name": "Required headings",
+      "passed": false,
+      "expected": [
+        "Executive Summary",
+        "Product Launch Performance",
+        "Sales Enablement Performance",
+        "Knowledge Base Health",
+        "Priority Actions"
+      ],
+      "observed": [
+        "Executive Summary",
+        "Sales Enablement Performance",
+        "Knowledge Base Health",
+        "Priority Actions"
+      ]
+    },
+    {
+      "category": "evidence",
+      "name": "Synthetic data disclosure",
+      "passed": false,
+      "expected": "Explicit synthetic data notice",
+      "observed": null
+    },
+    {
+      "category": "evidence",
+      "name": "Trend reporting period",
+      "passed": false,
+      "expected": "8 weekly observations or both ISO dates",
+      "observed": false
+    },
+    {
+      "category": "evidence",
+      "name": "Adoption target gap in percentage points",
+      "passed": false,
+      "expected": "2 percentage points below target",
+      "observed": null
+    },
+    {
+      "category": "evidence",
+      "name": "Lowest-region evidence",
+      "passed": true,
+      "expected": "APAC: 60%",
+      "observed": "APAC: Adoption 60%"
+    },
+    {
+      "category": "evidence",
+      "name": "Delayed launch identifiers",
+      "passed": true,
+      "expected": [
+        "L007",
+        "L019"
+      ],
+      "observed": [
+        "L007",
+        "L019"
+      ]
+    },
+    {
+      "category": "evidence",
+      "name": "Documents with both problems named",
+      "passed": true,
+      "expected": [
+        "Continuous Profiling Deck"
+      ],
+      "observed": [
+        "Continuous Profiling Deck"
+      ]
+    }
+  ],
+  "limitations": "Format-dependent checks only. Missing expected wording can fail a correct paraphrase; passing does not prove semantic accuracy, grounding or recommendation quality. Human review remains necessary.",
+  "run_metadata": {
+    "provider": "ollama",
+    "model": "qwen3:1.7b",
+    "latency_seconds": 32.58,
+    "input_tokens": 1793,
+    "output_tokens": 488,
+    "api_cost_usd": 0.0,
+    "done_reason": "stop",
+    "temperature": 0.1
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "model": "qwen3:1.7b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a Product Marketing Operations analyst. Use only the supplied synthetic JSON data.\nReturn one JSON object conforming to the schema. Do not write Markdown.\nAdoption gap means actual adoption minus target, in percentage points (negative when below target).\nTrend start and end are the first and last weekly_trend dates (YYYY-MM-DD); trend change is last minus first in percentage points.\nIdentify the region with the lowest adoption and its adoption percentage on a 0-100 scale.\nList exactly all delayed launch IDs, and exactly all document IDs that are BOTH overdue (is_current=0) AND unassigned (has_owner=0). Flags may be strings. Do not include duplicates.\nGive three concise proposed actions: one for launches, one for enablement, one for knowledge base. Reference relevant evidence. Do not assert unknown causes or invent targets. Recommendations will be reviewed by a human.\nSchema: {\"type\": \"object\", \"properties\": {\"adoption_gap_pp\": {\"type\": \"number\"}, \"trend_start\": {\"type\": \"string\"}, \"trend_end\": {\"type\": \"string\"}, \"trend_change_pp\": {\"type\": \"number\"}, \"lowest_region\": {\"type\": \"string\"}, \"lowest_region_adoption_pct\": {\"type\": \"number\"}, \"delayed_launch_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"dual_issue_doc_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"recommendations\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}}, \"additionalProperties\": false, \"required\": [\"adoption_gap_pp\", \"trend_start\", \"trend_end\", \"trend_change_pp\", \"lowest_region\", \"lowest_region_adoption_pct\", \"delayed_launch_ids\", \"dual_issue_doc_ids\", \"recommendations\"]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"data_notice\": \"Synthetic portfolio demonstration, not actual Grafana Labs data.\", \"reporting_week\": \"2026-12-13\", \"knowledge_base_snapshot\": \"2026-12-15\", \"launches\": {\"total\": 25, \"on_schedule\": 23, \"on_schedule_pct\": 92.0, \"target_pct\": 90, \"delayed_count\": 2, \"delayed_records\": [{\"launch_id\": \"L007\", \"product\": \"Tempo\", \"region\": \"APAC\", \"delivered_as_planned\": \"0\"}, {\"launch_id\": \"L019\", \"product\": \"Grafana Cloud\", \"region\": \"AMER\", \"delivered_as_planned\": \"0\"}], \"by_product\": {\"Grafana\": {\"total\": 5, \"on_schedule_pct\": 100.0}, \"Grafana Cloud\": {\"total\": 5, \"on_schedule_pct\": 80.0}, \"Loki\": {\"total\": 4, \"on_schedule_pct\": 100.0}, \"Mimir\": {\"total\": 4, \"on_schedule_pct\": 100.0}, \"Pyroscope\": {\"total\": 3, \"on_schedule_pct\": 100.0}, \"Tempo\": {\"total\": 4, \"on_schedule_pct\": 75.0}}}, \"enablement\": {\"eligible_reps\": 150, \"active_reps\": 117, \"adoption_pct\": 78.0, \"target_pct\": 80, \"change_since_first_week_pp\": 22.0, \"training_completion_pct\": 87.33, \"content_views\": 1359, \"weekly_trend\": [{\"date\": \"2026-10-25\", \"adoption_pct\": 56.0}, {\"date\": \"2026-11-01\", \"adoption_pct\": 59.33}, {\"date\": \"2026-11-08\", \"adoption_pct\": 64.0}, {\"date\": \"2026-11-15\", \"adoption_pct\": 68.67}, {\"date\": \"2026-11-22\", \"adoption_pct\": 72.0}, {\"date\": \"2026-11-29\", \"adoption_pct\": 73.33}, {\"date\": \"2026-12-06\", \"adoption_pct\": 76.67}, {\"date\": \"2026-12-13\", \"adoption_pct\": 78.0}], \"by_region\": {\"EMEA\": {\"eligible_reps\": 50, \"active_reps\": 45, \"adoption_pct\": 90.0}, \"AMER\": {\"eligible_reps\": 60, \"active_reps\": 48, \"adoption_pct\": 80.0}, \"APAC\": {\"eligible_reps\": 40, \"active_reps\": 24, \"adoption_pct\": 60.0}}}, \"knowledge_base\": {\"total\": 12, \"freshness_pct\": 75.0, \"ownership_pct\": 83.33, \"target_pct\": 90, \"overdue_count\": 3, \"unassigned_count\": 2, \"both_issues_count\": 1, \"unique_action_count\": 4, \"action_records\": [{\"doc_id\": \"KB007\", \"document\": \"Continuous Profiling Deck\", \"product\": \"Pyroscope\", \"category\": \"Sales Deck\", \"owner\": \"Unassigned\", \"days_since_review\": \"128\", \"is_current\": \"0\", \"has_owner\": \"0\"}, {\"doc_id\": \"KB003\", \"document\": \"Competitive Battlecard\", \"product\": \"Grafana Cloud\", \"category\": \"Battlecard\", \"owner\": \"Competitive Intelligence\", \"days_since_review\": \"112\", \"is_current\": \"0\", \"has_owner\": \"1\"}, {\"doc_id\": \"KB011\", \"document\": \"Tracing Sales Playbook\", \"product\": \"Tempo\", \"category\": \"Playbook\", \"owner\": \"Sales Enablement\", \"days_since_review\": \"104\", \"is_current\": \"0\", \"has_owner\": \"1\"}, {\"doc_id\": \"KB010\", \"document\": \"Customer Use Cases\", \"product\": \"Loki\", \"category\": \"Case Study\", \"owner\": \"Unassigned\", \"days_since_review\": \"45\", \"is_current\": \"1\", \"has_owner\": \"0\"}]}}"
+    }
+  ],
+  "format": {
+    "type": "object",
+    "properties": {
+      "adoption_gap_pp": {
+        "type": "number"
+      },
+      "trend_start": {
+        "type": "string"
+      },
+      "trend_end": {
+        "type": "string"
+      },
+      "trend_change_pp": {
+        "type": "number"
+      },
+      "lowest_region": {
+        "type": "string"
+      },
+      "lowest_region_adoption_pct": {
+        "type": "number"
+      },
+      "delayed_launch_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "dual_issue_doc_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "recommendations": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "adoption_gap_pp",
+      "trend_start",
+      "trend_end",
+      "trend_change_pp",
+      "lowest_region",
+      "lowest_region_adoption_pct",
+      "delayed_launch_ids",
+      "dual_issue_doc_ids",
+      "recommendations"
+    ]
+  },
+  "stream": false,
+  "think": false,
+  "options": {
+    "temperature": 0.1,
+    "num_ctx": 8192,
+    "num_predict": 1200
+  }
+}

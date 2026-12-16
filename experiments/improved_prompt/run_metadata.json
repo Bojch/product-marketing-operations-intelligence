@@ -1,0 +1,10 @@
+{
+  "provider": "ollama",
+  "model": "qwen3:1.7b",
+  "latency_seconds": 32.58,
+  "input_tokens": 1793,
+  "output_tokens": 488,
+  "api_cost_usd": 0.0,
+  "done_reason": "stop",
+  "temperature": 0.1
+}

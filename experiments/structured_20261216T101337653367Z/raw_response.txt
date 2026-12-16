@@ -1,0 +1,15 @@
+{
+  "adoption_gap_pp": 3.33,
+  "trend_start": "2026-10-25",
+  "trend_end": "2026-12-13",
+  "trend_change_pp": 14.67,
+  "lowest_region": "APAC",
+  "lowest_region_adoption_pct": 60.0,
+  "delayed_launch_ids": ["L007", "L019"],
+  "dual_issue_doc_ids": ["KB007", "KB003", "KB010"],
+  "recommendations": [
+    "Implement a targeted launch strategy for APAC, focusing on product enablement and training to address the adoption gap.",
+    "Enhance enablement efforts for regions with lower adoption rates, particularly APAC, by providing additional training and support.",
+    "Review and improve the knowledge base to ensure timely updates and proper ownership, addressing overdue and unassigned documents."
+  ]
+}

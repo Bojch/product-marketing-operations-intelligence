@@ -1,0 +1,26 @@
+launch_id,product,region,delivered_as_planned
+L001,Grafana Cloud,EMEA,1
+L002,Grafana Cloud,AMER,1
+L003,Grafana Cloud,APAC,1
+L004,Loki,EMEA,1
+L005,Loki,AMER,1
+L006,Tempo,EMEA,1
+L007,Tempo,APAC,0
+L008,Mimir,AMER,1
+L009,Mimir,EMEA,1
+L010,Grafana,EMEA,1
+L011,Grafana,AMER,1
+L012,Grafana,APAC,1
+L013,Pyroscope,EMEA,1
+L014,Pyroscope,AMER,1
+L015,Loki,APAC,1
+L016,Tempo,AMER,1
+L017,Mimir,APAC,1
+L018,Grafana Cloud,EMEA,1
+L019,Grafana Cloud,AMER,0
+L020,Grafana,APAC,1
+L021,Loki,EMEA,1
+L022,Tempo,AMER,1
+L023,Mimir,EMEA,1
+L024,Pyroscope,APAC,1
+L025,Grafana,AMER,1

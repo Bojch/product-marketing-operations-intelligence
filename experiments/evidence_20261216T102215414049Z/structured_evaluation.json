@@ -1,0 +1,82 @@
+{
+  "schema_valid": true,
+  "claims_passed": 8,
+  "claims_total": 8,
+  "claim_pass_rate_pct": 100.0,
+  "checks": [
+    {
+      "name": "adoption_gap_pp",
+      "passed": true,
+      "expected": -2.0,
+      "observed": -2.0
+    },
+    {
+      "name": "trend_start",
+      "passed": true,
+      "expected": "2026-10-25",
+      "observed": "2026-10-25"
+    },
+    {
+      "name": "trend_end",
+      "passed": true,
+      "expected": "2026-12-13",
+      "observed": "2026-12-13"
+    },
+    {
+      "name": "trend_change_pp",
+      "passed": true,
+      "expected": 22.0,
+      "observed": 22.0
+    },
+    {
+      "name": "lowest_region",
+      "passed": true,
+      "expected": "APAC",
+      "observed": "APAC"
+    },
+    {
+      "name": "lowest_region_adoption_pct",
+      "passed": true,
+      "expected": 60.0,
+      "observed": 60.0
+    },
+    {
+      "name": "delayed_launch_ids",
+      "passed": true,
+      "expected": [
+        "L007",
+        "L019"
+      ],
+      "observed": [
+        "L007",
+        "L019"
+      ]
+    },
+    {
+      "name": "dual_issue_doc_ids",
+      "passed": true,
+      "expected": [
+        "KB007"
+      ],
+      "observed": [
+        "KB007"
+      ]
+    }
+  ],
+  "recommendation_format_valid": true,
+  "recommendation_quality": "human_review_required",
+  "limitations": "Eight structured factual checks; recommendation correctness and completeness require human review. Not directly comparable with the 23 Markdown checks.",
+  "run_metadata": {
+    "provider": "ollama",
+    "model": "qwen3:1.7b",
+    "latency_seconds": 14.3,
+    "input_tokens": 982,
+    "output_tokens": 165,
+    "api_cost_usd": 0.0,
+    "done_reason": "stop",
+    "temperature": 0.1
+  },
+  "experiment": "evidence_enriched",
+  "input_strategy": "Python-derived arithmetic and per-record Boolean flags; factual score measures assisted extraction, not independent reasoning.",
+  "generation_complete": true
+}

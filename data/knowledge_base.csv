@@ -1,0 +1,13 @@
+doc_id,document,product,category,owner,days_since_review,is_current,has_owner
+KB001,Platform Overview,Grafana,Product Guide,Product Marketing,15,1,1
+KB002,Cloud Sales Deck,Grafana Cloud,Sales Deck,Product Marketing,24,1,1
+KB003,Competitive Battlecard,Grafana Cloud,Battlecard,Competitive Intelligence,112,0,1
+KB004,Log Management Guide,Loki,Product Guide,Product Marketing,42,1,1
+KB005,Distributed Tracing Guide,Tempo,Product Guide,Product Marketing,35,1,1
+KB006,Metrics Sales Playbook,Mimir,Playbook,Sales Enablement,18,1,1
+KB007,Continuous Profiling Deck,Pyroscope,Sales Deck,Unassigned,128,0,0
+KB008,Objection Handling Guide,Grafana Cloud,Battlecard,Sales Enablement,65,1,1
+KB009,Product Demo Script,Grafana,Demo,Solutions Engineering,12,1,1
+KB010,Customer Use Cases,Loki,Case Study,Unassigned,45,1,0
+KB011,Tracing Sales Playbook,Tempo,Playbook,Sales Enablement,104,0,1
+KB012,Cloud Onboarding Guide,Grafana Cloud,Product Guide,Product Marketing,28,1,1

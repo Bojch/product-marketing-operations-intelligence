@@ -1,0 +1,5 @@
+experiment_id,experiment,model,evaluator,checks_passed,checks_total,latency_seconds,api_cost_usd
+E001,Baseline,qwen3:1.7b,Markdown,17,23,35.04,0
+E002,Improved Prompt,qwen3:1.7b,Markdown,19,23,32.58,0
+E003,Structured Output,qwen3:1.7b,Strict Factual,5,8,17.91,0
+E004,Evidence Enriched,qwen3:1.7b,Strict Factual,8,8,14.30,0

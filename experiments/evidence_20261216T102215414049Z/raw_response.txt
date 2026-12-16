@@ -1,0 +1,15 @@
+{
+  "adoption_gap_pp": -2.0,
+  "trend_start": "2026-10-25",
+  "trend_end": "2026-12-13",
+  "trend_change_pp": 22.0,
+  "lowest_region": "APAC",
+  "lowest_region_adoption_pct": 60.0,
+  "delayed_launch_ids": ["L007", "L019"],
+  "dual_issue_doc_ids": ["KB007"],
+  "recommendations": [
+    "Investigate delayed launches using their IDs",
+    "Improve adoption in the lowest-performing region using its evidence",
+    "Assign ownership and review the document with both issues"
+  ]
+}
