@@ -3,7 +3,7 @@
   "kind": "Dashboard",
   "metadata": {
     "name": "bombtts",
-    "generation": 39,
+    "generation": 54,
     "creationTimestamp": "2026-12-15T15:16:34Z",
     "labels": {},
     "annotations": {}
@@ -56,7 +56,7 @@
                         "name": "-- Dashboard --"
                       },
                       "spec": {
-                        "csvContent": "launch_id,product,region,delivered_as_planned\nL001,Grafana Cloud,EMEA,1\nL002,Grafana Cloud,AMER,1\nL003,Grafana Cloud,APAC,1\nL004,Loki,EMEA,1\nL005,Loki,AMER,1\nL006,Tempo,EMEA,1\nL007,Tempo,APAC,1\nL008,Mimir,AMER,1\nL009,Mimir,EMEA,1\nL010,Grafana,EMEA,1\nL011,Grafana,AMER,1\nL012,Grafana,APAC,1\nL013,Pyroscope,EMEA,1\nL014,Pyroscope,AMER,0\nL015,Loki,APAC,1\nL016,Tempo,AMER,1\nL017,Mimir,APAC,1\nL018,Grafana Cloud,EMEA,1\nL019,Grafana Cloud,AMER,0\nL020,Grafana,APAC,1\nL021,Loki,EMEA,1\nL022,Tempo,AMER,1\nL023,Mimir,EMEA,1\nL024,Pyroscope,APAC,1\nL025,Grafana,AMER,1",
+                        "csvContent": "launch_id,product,region,delivered_as_planned\nL001,Grafana Cloud,EMEA,1\nL002,Grafana Cloud,AMER,1\nL003,Grafana Cloud,APAC,1\nL004,Loki,EMEA,1\nL005,Loki,AMER,1\nL006,Tempo,EMEA,1\nL007,Tempo,APAC,0\nL008,Mimir,AMER,1\nL009,Mimir,EMEA,1\nL010,Grafana,EMEA,1\nL011,Grafana,AMER,1\nL012,Grafana,APAC,1\nL013,Pyroscope,EMEA,1\nL014,Pyroscope,AMER,1\nL015,Loki,APAC,1\nL016,Tempo,AMER,1\nL017,Mimir,APAC,1\nL018,Grafana Cloud,EMEA,1\nL019,Grafana Cloud,AMER,0\nL020,Grafana,APAC,1\nL021,Loki,EMEA,1\nL022,Tempo,AMER,1\nL023,Mimir,EMEA,1\nL024,Pyroscope,APAC,1\nL025,Grafana,AMER,1",
                         "panelId": 3,
                         "scenarioId": "csv_content"
                       }
@@ -94,7 +94,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "bargauge",
-            "version": "13.4.0-48731093622",
+            "version": "13.4.0-49482988910",
             "spec": {
               "options": {
                 "displayMode": "basic",
@@ -244,7 +244,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "table",
-            "version": "13.4.0-48731093622",
+            "version": "13.4.0-49482988910",
             "spec": {
               "options": {
                 "cellHeight": "sm",
@@ -389,7 +389,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "table",
-            "version": "13.4.0-48731093622",
+            "version": "13.4.0-49482988910",
             "spec": {
               "options": {
                 "cellHeight": "sm",
@@ -489,7 +489,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "bargauge",
-            "version": "13.4.0-48731093622",
+            "version": "13.4.0-49482988910",
             "spec": {
               "options": {
                 "displayMode": "basic",
@@ -643,6 +643,13 @@
                       "renameByName": {}
                     }
                   }
+                },
+                {
+                  "kind": "Transformation",
+                  "group": "rowsToFields",
+                  "spec": {
+                    "options": {}
+                  }
                 }
               ],
               "queryOptions": {}
@@ -651,7 +658,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "bargauge",
-            "version": "13.4.0-48731093622",
+            "version": "13.4.0-49482988910",
             "spec": {
               "options": {
                 "displayMode": "basic",
@@ -667,9 +674,11 @@
                 "namePlacement": "left",
                 "orientation": "horizontal",
                 "reduceOptions": {
-                  "calcs": [],
-                  "fields": "/^Evaluation Pass Rate$/",
-                  "values": true
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
                 },
                 "showUnfilled": true,
                 "sizing": "auto",
@@ -710,9 +719,8 @@
         "kind": "Panel",
         "spec": {
           "id": 14,
-          "title": "AI Evaluation — Factual Reliability",
-          "description": "",
-          "subtitle": "Evidence-enriched experiment — 8 factual checks",
+          "title": "AI Factual Evaluation (8 Checks)",
+          "description": "Percentage of eight automated factual checks passed by the evidence-enriched AI assistant in its latest experiment. Recommendation quality requires human review.",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -823,7 +831,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "stat",
-            "version": "13.4.0-48731093622",
+            "version": "13.4.0-49482988910",
             "spec": {
               "options": {
                 "colorMode": "value",
@@ -853,11 +861,11 @@
                     "steps": [
                       {
                         "value": 0,
-                        "color": "green"
+                        "color": "yellow"
                       },
                       {
-                        "value": 80,
-                        "color": "red"
+                        "value": 1,
+                        "color": "green"
                       }
                     ]
                   },
@@ -889,7 +897,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "text",
-            "version": "13.4.0-48731093622",
+            "version": "13.4.0-49482988910",
             "spec": {
               "options": {
                 "code": {
@@ -945,7 +953,7 @@
                         "name": "-- Dashboard --"
                       },
                       "spec": {
-                        "csvContent": "launch_id,product,region,delivered_as_planned\nL001,Grafana Cloud,EMEA,1\nL002,Grafana Cloud,AMER,1\nL003,Grafana Cloud,APAC,1\nL004,Loki,EMEA,1\nL005,Loki,AMER,1\nL006,Tempo,EMEA,1\nL007,Tempo,APAC,1\nL008,Mimir,AMER,1\nL009,Mimir,EMEA,1\nL010,Grafana,EMEA,1\nL011,Grafana,AMER,1\nL012,Grafana,APAC,1\nL013,Pyroscope,EMEA,1\nL014,Pyroscope,AMER,0\nL015,Loki,APAC,1\nL016,Tempo,AMER,1\nL017,Mimir,APAC,1\nL018,Grafana Cloud,EMEA,1\nL019,Grafana Cloud,AMER,0\nL020,Grafana,APAC,1\nL021,Loki,EMEA,1\nL022,Tempo,AMER,1\nL023,Mimir,EMEA,1\nL024,Pyroscope,APAC,1\nL025,Grafana,AMER,1",
+                        "csvContent": "launch_id,product,region,delivered_as_planned\nL001,Grafana Cloud,EMEA,1\nL002,Grafana Cloud,AMER,1\nL003,Grafana Cloud,APAC,1\nL004,Loki,EMEA,1\nL005,Loki,AMER,1\nL006,Tempo,EMEA,1\nL007,Tempo,APAC,0\nL008,Mimir,AMER,1\nL009,Mimir,EMEA,1\nL010,Grafana,EMEA,1\nL011,Grafana,AMER,1\nL012,Grafana,APAC,1\nL013,Pyroscope,EMEA,1\nL014,Pyroscope,AMER,1\nL015,Loki,APAC,1\nL016,Tempo,AMER,1\nL017,Mimir,APAC,1\nL018,Grafana Cloud,EMEA,1\nL019,Grafana Cloud,AMER,0\nL020,Grafana,APAC,1\nL021,Loki,EMEA,1\nL022,Tempo,AMER,1\nL023,Mimir,EMEA,1\nL024,Pyroscope,APAC,1\nL025,Grafana,AMER,1",
                         "panelId": 3,
                         "scenarioId": "csv_content"
                       }
@@ -962,7 +970,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "stat",
-            "version": "13.4.0-48731093622",
+            "version": "13.4.0-49482988910",
             "spec": {
               "options": {
                 "colorMode": "background",
@@ -1122,7 +1130,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "timeseries",
-            "version": "13.4.0-48731093622",
+            "version": "13.4.0-49482988910",
             "spec": {
               "options": {
                 "legend": {
@@ -1268,7 +1276,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "stat",
-            "version": "13.4.0-48731093622",
+            "version": "13.4.0-49482988910",
             "spec": {
               "options": {
                 "colorMode": "value",
@@ -1419,6 +1427,13 @@
                       "renameByName": {}
                     }
                   }
+                },
+                {
+                  "kind": "Transformation",
+                  "group": "rowsToFields",
+                  "spec": {
+                    "options": {}
+                  }
                 }
               ],
               "queryOptions": {}
@@ -1427,7 +1442,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "bargauge",
-            "version": "13.4.0-48731093622",
+            "version": "13.4.0-49482988910",
             "spec": {
               "options": {
                 "displayMode": "basic",
@@ -1443,9 +1458,11 @@
                 "namePlacement": "left",
                 "orientation": "horizontal",
                 "reduceOptions": {
-                  "calcs": [],
-                  "fields": "/^Evaluation Pass Rate$/",
-                  "values": true
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
                 },
                 "showUnfilled": true,
                 "sizing": "auto",
@@ -1486,9 +1503,8 @@
         "kind": "Panel",
         "spec": {
           "id": 2,
-          "title": "On-time Product Launches",
-          "description": "",
-          "subtitle": "Target: 90%",
+          "title": "On-time Product Launches (Target ≥90%)",
+          "description": "Percentage of product launches delivered on schedule. Target: at least 90%.",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -1505,7 +1521,7 @@
                         "name": "-- Dashboard --"
                       },
                       "spec": {
-                        "csvContent": "launch_id,product,region,delivered_as_planned\nL001,Grafana Cloud,EMEA,1\nL002,Grafana Cloud,AMER,1\nL003,Grafana Cloud,APAC,1\nL004,Loki,EMEA,1\nL005,Loki,AMER,1\nL006,Tempo,EMEA,1\nL007,Tempo,APAC,1\nL008,Mimir,AMER,1\nL009,Mimir,EMEA,1\nL010,Grafana,EMEA,1\nL011,Grafana,AMER,1\nL012,Grafana,APAC,1\nL013,Pyroscope,EMEA,1\nL014,Pyroscope,AMER,0\nL015,Loki,APAC,1\nL016,Tempo,AMER,1\nL017,Mimir,APAC,1\nL018,Grafana Cloud,EMEA,1\nL019,Grafana Cloud,AMER,0\nL020,Grafana,APAC,1\nL021,Loki,EMEA,1\nL022,Tempo,AMER,1\nL023,Mimir,EMEA,1\nL024,Pyroscope,APAC,1\nL025,Grafana,AMER,1",
+                        "csvContent": "launch_id,product,region,delivered_as_planned\nL001,Grafana Cloud,EMEA,1\nL002,Grafana Cloud,AMER,1\nL003,Grafana Cloud,APAC,1\nL004,Loki,EMEA,1\nL005,Loki,AMER,1\nL006,Tempo,EMEA,1\nL007,Tempo,APAC,0\nL008,Mimir,AMER,1\nL009,Mimir,EMEA,1\nL010,Grafana,EMEA,1\nL011,Grafana,AMER,1\nL012,Grafana,APAC,1\nL013,Pyroscope,EMEA,1\nL014,Pyroscope,AMER,1\nL015,Loki,APAC,1\nL016,Tempo,AMER,1\nL017,Mimir,APAC,1\nL018,Grafana Cloud,EMEA,1\nL019,Grafana Cloud,AMER,0\nL020,Grafana,APAC,1\nL021,Loki,EMEA,1\nL022,Tempo,AMER,1\nL023,Mimir,EMEA,1\nL024,Pyroscope,APAC,1\nL025,Grafana,AMER,1",
                         "panelId": 3,
                         "scenarioId": "csv_content"
                       }
@@ -1522,7 +1538,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "stat",
-            "version": "13.4.0-48731093622",
+            "version": "13.4.0-49482988910",
             "spec": {
               "options": {
                 "colorMode": "value",
@@ -1632,7 +1648,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "table",
-            "version": "13.4.0-48731093622",
+            "version": "13.4.0-49482988910",
             "spec": {
               "options": {
                 "cellHeight": "sm",
@@ -1751,7 +1767,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "table",
-            "version": "13.4.0-48731093622",
+            "version": "13.4.0-49482988910",
             "spec": {
               "options": {
                 "cellHeight": "sm",
@@ -1867,7 +1883,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "table",
-            "version": "13.4.0-48731093622",
+            "version": "13.4.0-49482988910",
             "spec": {
               "options": {
                 "cellHeight": "sm",
@@ -1914,9 +1930,8 @@
         "kind": "Panel",
         "spec": {
           "id": 6,
-          "title": "Weekly Sales Collateral Adoption",
-          "description": "",
-          "subtitle": "Target: 80%",
+          "title": "Sales Collateral Adoption (Target ≥80%)",
+          "description": "Percentage of eligible sales representatives actively using sales collateral during the latest reporting week.",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -2033,7 +2048,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "stat",
-            "version": "13.4.0-48731093622",
+            "version": "13.4.0-49482988910",
             "spec": {
               "options": {
                 "colorMode": "value",
@@ -2199,6 +2214,24 @@
                       "renameByName": {}
                     }
                   }
+                },
+                {
+                  "kind": "Transformation",
+                  "group": "rowsToFields",
+                  "spec": {
+                    "options": {
+                      "mappings": [
+                        {
+                          "fieldName": "region",
+                          "handlerKey": "field.name"
+                        },
+                        {
+                          "fieldName": "Collateral Adoption",
+                          "handlerKey": "field.value"
+                        }
+                      ]
+                    }
+                  }
                 }
               ],
               "queryOptions": {}
@@ -2207,7 +2240,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "bargauge",
-            "version": "13.4.0-48731093622",
+            "version": "13.4.0-49482988910",
             "spec": {
               "options": {
                 "displayMode": "basic",
@@ -2223,9 +2256,11 @@
                 "namePlacement": "left",
                 "orientation": "horizontal",
                 "reduceOptions": {
-                  "calcs": [],
-                  "fields": "/^Collateral Adoption$/",
-                  "values": true
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
                 },
                 "showUnfilled": true,
                 "sizing": "auto",
@@ -2304,7 +2339,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "table",
-            "version": "13.4.0-48731093622",
+            "version": "13.4.0-49482988910",
             "spec": {
               "options": {
                 "cellHeight": "sm",
@@ -2351,9 +2386,8 @@
         "kind": "Panel",
         "spec": {
           "id": 9,
-          "title": "Document Freshness.",
-          "description": "",
-          "subtitle": "Target: 90%",
+          "title": "Document Freshness (Target ≥90%)",
+          "description": "Percentage of knowledge base documents reviewed within the past 90 days.",
           "links": [],
           "data": {
             "kind": "QueryGroup",
@@ -2415,7 +2449,7 @@
           "vizConfig": {
             "kind": "VizConfig",
             "group": "stat",
-            "version": "13.4.0-48731093622",
+            "version": "13.4.0-49482988910",
             "spec": {
               "options": {
                 "colorMode": "value",
@@ -2431,7 +2465,7 @@
                   "values": false
                 },
                 "showPercentChange": false,
-                "textMode": "value_and_name",
+                "textMode": "value",
                 "wideLayout": true
               },
               "fieldConfig": {
@@ -2476,7 +2510,7 @@
             "kind": "RowsLayoutRow",
             "spec": {
               "title": "00 — Executive Overview",
-              "collapse": true,
+              "collapse": false,
               "layout": {
                 "kind": "AutoGridLayout",
                 "spec": {
@@ -2538,7 +2572,7 @@
             "kind": "RowsLayoutRow",
             "spec": {
               "title": "01 — Product Launch Operations",
-              "collapse": true,
+              "collapse": false,
               "layout": {
                 "kind": "AutoGridLayout",
                 "spec": {
@@ -2591,7 +2625,7 @@
             "kind": "RowsLayoutRow",
             "spec": {
               "title": "02 — Sales Enablement",
-              "collapse": true,
+              "collapse": false,
               "layout": {
                 "kind": "AutoGridLayout",
                 "spec": {
@@ -2635,7 +2669,7 @@
             "kind": "RowsLayoutRow",
             "spec": {
               "title": "03 — Knowledge Base Health",
-              "collapse": true,
+              "collapse": false,
               "layout": {
                 "kind": "AutoGridLayout",
                 "spec": {
@@ -2679,7 +2713,7 @@
             "kind": "RowsLayoutRow",
             "spec": {
               "title": "04 — AI Evaluation & Observability",
-              "collapse": true,
+              "collapse": false,
               "layout": {
                 "kind": "AutoGridLayout",
                 "spec": {
